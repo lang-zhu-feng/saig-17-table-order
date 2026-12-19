@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>扫码点单智能体 · 一页说明</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:36px;max-width:855px;color:#262e29;font:16px/1.6 "Microsoft YaHei",sans-serif}b,a,h2{color:#86351f}h1{font-size:32px;margin:12px 0 4px}h2{font-size:18px;margin:18px 0 5px}ol,p{margin:0}li+li{margin-top:5px}article{background:#f8f1e5;padding:16px;border-left:4px solid #ac522e;margin:16px 0}footer{border-top:1px solid #b9b4a9;margin-top:18px;padding-top:12px;font-size:14px}a{text-underline-offset:4px}@media screen and (prefers-color-scheme:dark){html{background:#191613;color-scheme:dark}body{color:#f8eddf}article{background:#34251d}b,a,h2{color:#ffb493}}@media(max-width:540px){body{padding:16px}h1{font-size:25px}}@page{size:A4;margin:17mm}@media print{body{padding:0;font-size:11pt}h2{margin-top:12px}}</style>
+<b>陶仙居鱼籽炸酱面　·　门店使用指南</b>
+<h1>从顾客扫桌码，到厨房收单</h1>
+<p>店主维护菜单，顾客按预算和口味问菜、选堂食或打包，后厨屏自动收单。顾客免注册，页面不收款。</p>
+<article>双击「启动.cmd」，保留服务窗口。自动打开的 <a href="http://127.0.0.1:8617/?view=owner">店主后台</a> 和 <a href="http://127.0.0.1:8617/?view=kitchen">后厨屏</a> 分别输入对应工作凭据。首次启动在本机数据目录生成 owner.key 和 kitchen.key，仅向相应工作人员提供。<br>Windows · Python 3.10+ · SQLite · 内附 qrcode 8.3.1</article>
+<h2>开始营业</h2>
+<ol><li>新店从空菜单开始。店主先点「新增菜品」，填写价格、类别和口味。同价规格用逗号隔开。本机点「打开本桌菜单」自查。手机扫码须停服后在可信内网按 README 使用内网启动命令，选桌并核对手机可达的二维码。后厨屏保持前台。</li>
+<li>顾客微信扫码，点「＋」选菜，再点「核对订单」。按提示补齐规格，选堂食或打包。售罄项暂不计费，移除或等待恢复再确认。若提交中断，点「重试原订单」或用原浏览器重新扫本桌码查单。</li>
+<li>后厨核对桌号、方式、菜品、规格和备注，再依次接单、开始制作、完成出餐。顾客在凭证上看进度，打包凭单号取餐。</li></ol>
+<h2>自提找店</h2>
+<p>店主可填公开取餐地址并核实地图选点。未设置不影响下单。堂食无需定位。顾客打包时可主动定位算直线距离，或手选起点。定位只在本机计算。底图使用 OpenStreetMap，导航交给高德。普通内网 HTTP 可能无法定位，可复制地址或询问店员。</p>
+<h2>复核与保密</h2>
+<p>安装 Node、Playwright 和 Edge 后，「复测.cmd」使用临时库，控制台显示新证据目录。问答仅查在售菜单，特殊配料请向店员确认。复测仅写临时数据。工作凭据、订单凭据及 runtime 目录不得公开。停服按 Ctrl+C。</p>
+<footer><a href="README.md">安装与恢复</a>　·　<a href="本地核验.md">复测说明与画面</a>　·　<a href="交付视频/操作实录.mp4">实操视频</a></footer></html>

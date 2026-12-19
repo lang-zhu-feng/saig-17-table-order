@@ -1,0 +1,12 @@
+06 桌顾客按预算问菜，选两碗鱼籽炸酱面和一枚卤蛋，店主改单价后顾客复核 28 元变 29 元，补选宽面并备注酱料另装，后厨接单制作出餐，顾客刷新仍能找回同一张订单。
+
+操作实录.mp4 为 56.07 秒无声双屏连续录制，1280×720，H.264 yuv420p，15 fps。左侧为匿名顾客触控页，右侧先为店主，约 27.5 秒切到独立后厨会话。两名工作人员均在录制前通过本店登录页登录。各屏独立采集 521 帧，点击圈来自真实输入事件。数据为 29119 回环端口的隔离库，未录微信实扫、登录或二维码。
+
+画面与代码
+00–11 秒　app.js 的 diner、ask、draw、show 使用 POST /api/menu 和 /api/ask。server.py 的 api、desk、getmenu 从 tables 与 menu 读取本桌及在售项。
+12–20 秒　app.js 的 owner、edit 调用 /api/edit。server.py 的 edit_dish 将 1300 分改为 1350 分并更新 rev。顾客 pollMenu、updateMenu 重新核算两份主食与 200 分小食。
+20–30 秒　app.js 的 validateOrder、submit、finishOrder 提交 /api/buy。server.py 的 api 按菜单版本、规格和整数分校验，写 orders 与 events，按唯一 proof 防止重复下单。
+30–46 秒　app.js 的 kitchen、board、cookTicket 在后厨屏轮询 /api/board，订单可见才调 /api/shown，店员分三步调 /api/next。server.py 的 ack 记录事件。顾客 refreshTicket 经 /api/ticket 读回同一订单。
+46–56 秒　后厨查近期出餐，顾客重新加载、刷新进度。SQLite 只读核对得到 1 笔订单、2900 分、状态 3，五条事件依次为顾客下单、后厨屏显示、后厨接单、开始制作、出餐完成。
+
+core.js 的 login、enter、api 与 base.py 的 Handler.do_POST、connect 负责 POST /api/login、sessions 和 SQLite 连接。server.py 的 init 管理 tables、menu、orders、events、pickup。可执行 node test09.cjs 复验。
